@@ -32,6 +32,7 @@
                     <a href="?account=signin{if $query}&amp;next={$query|escape}{/if}">{#Sign_in#}</a>
                     <a href="?account=signup{if $query}&amp;next={$query|escape}{/if}">{#Signup#}</a>
                 {/if}
+                {if isset($user) && $user.roles == 2}|<a href="?admin">{#Admin#}</a>{/if}
                 |<a href="javascript:;" id="language-changer">{#Language#} <small>&#9660;</small></a>
 	</div>
 

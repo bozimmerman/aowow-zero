@@ -66,6 +66,13 @@ if (!isset($_SESSION['locale']) || !in_array($_SESSION['locale'], array(0, 8)))
 $smarty->assign('locale', $_SESSION['locale']);
 $smarty->assign('language', $languages[$smarty->get_template_vars('locale')]);
 
+// Документы сайта для таба/меню «Pages»
+$pages_menu = array();
+foreach (get_pages_list() as $pg_item)
+    $pages_menu[] = array($pg_item['title'], '?page=' . rawurlencode($pg_item['slug']));
+
+$smarty->assign('pages_json', json_encode($pages_menu, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT));
+
 // Параметры передаваемые скрипту
 $queryx = $_SERVER['QUERY_STRING'];
 @list($razdel, $podrazdel) = explode('=', $_SERVER['QUERY_STRING'], 2);
@@ -148,6 +155,12 @@ switch ($razdel) {
         break;
     case 'objects':
         include 'objects.php';
+        break;
+    case 'page':
+        include 'page.php';
+        break;
+    case 'pages':
+        include 'pages.php';
         break;
     case 'quest':
         include 'quest.php';

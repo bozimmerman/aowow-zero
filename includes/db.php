@@ -107,7 +107,9 @@ $cache_types = array(
     16 => 'zone_page',
     17 => 'zone_listing',
     18 => 'faction_page',
-    19 => 'faction_listing'
+    19 => 'faction_listing',
+    20 => 'page_page',
+    21 => 'page_listing'
 );
 
 /**
@@ -199,4 +201,71 @@ function load_cache($type, $type_id, $prefix = '') {
         $smarty->assign('zonedata', @unserialize($data[5]));
 
     return @unserialize($data[1]);
+}
+
+/**
+ * Delete the cache files of one entity (all locales).
+ *
+ * Used when content is changed from the admin interface, so a saved document
+ * is visible immediately instead of after $UDWBaseconf['udwbase']['cache_time'].
+ *
+ * @global array $cache_types
+ * @param type $type
+ * @param type $type_id
+ * @param type $prefix
+ * @return boolean
+ */
+function delete_cache($type, $type_id, $prefix = '') {
+    global $cache_types;
+
+    $type_str = $cache_types[$type];
+
+    if (empty($type_str))
+        return false;
+
+    // Same sanitizing as the callers use for their cache keys
+    $type_id = preg_replace('/[^a-zA-Z0-9_-]/', '_', $type_id);
+
+    foreach ((array) glob($prefix . '.cache/world/' . $type_str . '_' . $type_id . '_*.aww') as $file)
+        @unlink($file);
+
+    return true;
+}
+
+/**
+ * Free-form web documents (table `aowow_pages`), cached as cache type 21.
+ *
+ * Used by pages.php for the index, by page.php for the "other pages" trail and
+ * by index.php for the "Pages" tab of the header menu.
+ *
+ * @global type $DB
+ * @return array list of array('id', 'slug', 'title', 'updated')
+ */
+function get_pages_list() {
+    global $DB;
+
+    if ($docs = load_cache(21, 'x'))
+        return $docs;
+
+    $locale = isset($_SESSION['locale']) ? intval($_SESSION['locale']) : 0;
+
+    $rows = $DB->select('
+		SELECT id, slug, title_loc0, title_loc8, time, updated
+		FROM ?_aowow_pages
+		ORDER BY slug ASC
+	');
+
+    $docs = array();
+    foreach ((array) $rows as $row) {
+        $docs[] = array(
+            'id' => intval($row['id']),
+            'slug' => $row['slug'],
+            'title' => ($locale && $row['title_loc8'] !== '') ? $row['title_loc8'] : $row['title_loc0'],
+            'updated' => $row['updated'] ? $row['updated'] : $row['time'],
+        );
+    }
+
+    save_cache(21, 'x', $docs);
+
+    return $docs;
 }

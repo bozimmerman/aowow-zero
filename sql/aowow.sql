@@ -32880,6 +32880,39 @@ INSERT INTO `aowow_news` VALUES
 UNLOCK TABLES;
 
 --
+-- Table structure for table `aowow_pages`
+--
+
+DROP TABLE IF EXISTS `aowow_pages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `aowow_pages` (
+  `id` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(64) NOT NULL DEFAULT '',
+  `title_loc0` varchar(255) NOT NULL DEFAULT '',
+  `title_loc8` varchar(255) NOT NULL DEFAULT '',
+  `text_loc0` mediumtext NOT NULL,
+  `text_loc8` mediumtext NOT NULL,
+  `author` varchar(32) NOT NULL DEFAULT '',
+  `time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `slug` (`slug`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='Free-form web documents';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `aowow_pages`
+--
+
+LOCK TABLES `aowow_pages` WRITE;
+/*!40000 ALTER TABLE `aowow_pages` DISABLE KEYS */;
+INSERT INTO `aowow_pages` VALUES
+(1,'about','About this site','','<p>This site is a browser for the MaNGOS Zero world database. Use the search box in the top right, or browse <a href="?items">items</a>, <a href="?npcs">NPCs</a>, <a href="?objects">objects</a>, <a href="?quests">quests</a>, <a href="?spells">spells</a> and <a href="?itemsets">item sets</a>.</p><h3>Documents</h3><p>This page is not game data: it is a free-form document stored in the <code>aowow_pages</code> table and served at <code>?page=about</code>. Add a row to publish another page; every document is listed under <a href="?pages">Pages</a> and can collect comments like any other page.</p>','','','2026-11-27 00:00:00',NULL);
+/*!40000 ALTER TABLE `aowow_pages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `aowow_resistances`
 --
 

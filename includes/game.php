@@ -56,7 +56,8 @@ $types = array(
     5 => 'quest',
     6 => 'spell',
     7 => 'zone',
-    8 => 'faction'
+    8 => 'faction',
+    9 => 'page'
 );
 
 // Reputation levels

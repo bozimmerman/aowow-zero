@@ -49,6 +49,9 @@ switch ($_GET['latest']) {
                 case 8: // Faction
                     $comments[$i]['subject'] = $DB->selectCell('SELECT name_loc' . $_SESSION['locale'] . ' FROM ?_aowow_factions WHERE factionID=?d LIMIT 1', $row['typeID']);
                     break;
+                case 9: // Free-form document
+                    $comments[$i]['subject'] = $DB->selectCell('SELECT title_loc' . $_SESSION['locale'] . ' FROM ?_aowow_pages WHERE id=?d LIMIT 1', $row['typeID']);
+                    break;
                 default:
                     $comments[$i]['subject'] = $DB->selectCell('SELECT name FROM ?_' . $types[$row['type']] . '_template WHERE entry=?d LIMIT 1', $row['typeID']);
                     break;

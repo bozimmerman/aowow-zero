@@ -520,6 +520,9 @@ function g_initHeader(B) {
             break;
         case 2:
             break;
+        case 3:
+            Menu.addButtons(A, mn_pages);
+            break;
         }
     } else {
         ae(A, ct(String.fromCharCode(160)))
@@ -5506,7 +5509,8 @@ var g_types = {
     5: "quest",
     6: "spell",
     7: "zone",
-    8: "faction"
+    8: "faction",
+    9: "page"
 };
 var g_locales = {
     0: "enus",

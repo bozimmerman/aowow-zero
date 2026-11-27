@@ -34,6 +34,23 @@
                 mn_characters.push([0, 'All Characters', '?characters']);
         {rdelim}
 {else}
-        mn_path.length = 2;
+        {* Characters is hidden by the g_initHeader() loop when nobody is signed in, but the
+           array must still be long enough to cover the tab ids checked by its switch -
+           hence 4, not 2 (mn_path holds Database, Tools, Pages, Characters). *}
+        mn_path.length = 4;
+{/if}
+{if $pages_json}
+        var g_pages = {$pages_json};
+        if (g_pages.length > 0) {ldelim}
+                mn_pages.length = 0;
+                mn_pages.push([, 'Browse']);
+                for (var i = 0; i < g_pages.length; i++) {ldelim}
+                        mn_pages.push([0, g_pages[i][0], g_pages[i][1]]);
+                {rdelim}
+                mn_pages.push([0, 'All Pages', '?pages']);
+        {rdelim}
+{/if}
+{if isset($user) && $user.roles == 2}
+        mn_pages.push([0, 'New page', '?admin=new']);
 {/if}
 	</script>
